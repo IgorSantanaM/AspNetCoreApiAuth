@@ -4,27 +4,27 @@ namespace Globomantics.Client.ApiServices
 {
     public class ProposalApiService : IProposalApiService
     {
-        private readonly HttpClient _Client;
+        private readonly HttpClient _client;
 
         public ProposalApiService(HttpClient client)
         {
-            _Client = client;
+            _client = client;
         }
 
         public async Task<IEnumerable<ProposalModel>?> GetAll(int conferenceId)
         {
-            return await _Client.GetFromJsonAsync<IEnumerable<ProposalModel>>($"/proposal/all/{conferenceId}");
+            return await _client.GetFromJsonAsync<IEnumerable<ProposalModel>>($"/proposal/all/{conferenceId}");
         }
 
         public async Task Add(ProposalModel model)
         {
-            await _Client.PostAsJsonAsync("proposal", model);
+            await _client.PostAsJsonAsync("proposal", model);
         }
 
         public async Task<ProposalModel?> Approve(int proposalId)
         {
             var resp =
-                await _Client.PutAsync($"/proposal/approve/{proposalId}", null);
+                await _client.PutAsync($"/proposal/approve/{proposalId}", null);
             return await resp.Content.ReadFromJsonAsync<ProposalModel>();
         }
     }
